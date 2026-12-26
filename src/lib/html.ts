@@ -69,6 +69,7 @@ export function cardHTML(html: string, display = false): string {
     ALLOWED_ATTR: ["class", "dir", "src", "alt", "controls", "href", "title"],
     RETURN_DOM_FRAGMENT: true,
   });
+  if (fragment === null) return "";
   for (const el of fragment.querySelectorAll("*")) {
     if (el.tagName !== "SPAN" || el.getAttribute("class") !== "cloze")
       el.removeAttribute("class");
