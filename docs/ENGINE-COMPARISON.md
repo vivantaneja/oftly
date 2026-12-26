@@ -26,7 +26,7 @@ A [2026 classroom meta-analysis](https://link.springer.com/article/10.1007/s1064
 
 [Successive relearning research](https://pubmed.ncbi.nlm.nih.gov/27027887/) supports returning to material over separated sessions. Extra same-session drilling is not interchangeable with later retrieval. Consequently, two immediate correct answers should not produce a durable “mastered” claim. Native due dates and sibling separation remain useful foundations.
 
-## What we built from this evidence
+## What I built from this evidence
 
 The production temporal model remains native FSRS, with real review logging and a 90% initial requested retention. The distinct learning layer now improves **what is practised and corrected**:
 
@@ -35,7 +35,7 @@ The production temporal model remains native FSRS, with real review logging and 
 - Typed recall works for imported typed-answer cards. The learner compares meaning and rates recall; exact spelling is not used as a universal correctness criterion.
 - Optional authoring suggestions identify multiple questions, long targets, vague cues, difficult cloze structure and missing references. Every kind and the entire feature can be disabled. These are transparent writing heuristics, not a validated language model or a claim that 60 words is a scientific limit.
 
-These features are implemented. SBD, FSRS-7 benchmark variants and KAR³L are research candidates, not silently installed schedulers. We do not claim these capabilities are absent from every Anki add-on; the distinction is a coherent, simple learning workflow in this app.
+These features are implemented. SBD, FSRS-7 benchmark variants and KAR³L are research candidates, not silently installed schedulers. Some Anki add-ons offer similar features. I designed Oftly to bring them together in one study workflow.
 
 ## How to choose the next engine with evidence
 

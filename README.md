@@ -2,9 +2,9 @@
 
 **A calmer way to study. Serious spaced repetition, simple flashcards, and cards you can take with you.**
 
-Built by [Vivan Taneja](https://github.com/vivantaneja) and [Ashvant (@MilesatAshvantAnand)](https://github.com/MilesatAshvantAnand).
+Built by [Vivan Taneja](https://github.com/vivantaneja).
 
-We built Oftly during our study period because we were fed up with how difficult Anki was to navigate, while Quizlet’s repetition didn’t feel rigorous enough for the way we wanted to learn. We wanted Anki’s memory scheduling in an interface that made sense immediately, with room to rethink how good flashcards are made.
+I built Oftly while studying for exams. I liked how Anki schedules reviews, but I wanted a simpler way to write flashcards and study them. Oftly lets me bring my decks across from Anki or Quizlet and keep my Anki review history.
 
 Oftly is a local-first React web app. The **public browser edition** uses FSRS-6 and stores cards, review history and media in IndexedDB on each device. The **local native edition** uses the official Anki engine and a real Anki collection. Guest study needs no account. Optional Google or email-link accounts sync the browser library across devices. There are no advertising trackers, analytics or AI API keys.
 
@@ -57,7 +57,7 @@ On Windows, use `.venv\Scripts\python.exe` and the equivalent uvicorn command di
 
 Both editions start at 90% requested retention and 10 new cards per deck per day. The native edition uses Anki's scheduler; the browser edition explicitly selects FSRS-6 through ts-fsrs 6.0.0 (the library and algorithm version numbers differ). Siblings are separated, due reviews come first, and learning steps are not fast-forwarded. Retention is a model target, not a guarantee; default parameters are not per-user optimization. Imported due dates and available FSRS stability/difficulty are retained when requested, but future intervals can differ from Anki. Missing memory values are estimated from existing intervals and identified in the import preview.
 
-The learning layer adds source-grounded explanation/application prompts, corrective feedback, typed attempts and optional authoring guidance. We distinguish evidence-informed design from demonstrated improvements in learning. We compared **FSRS-7, SBD, neural predictors and KAR³L**; they remain research candidates, not silently installed schedulers or claims of universal superiority.
+The learning layer adds source-grounded explanation/application prompts, corrective feedback, typed attempts and optional authoring guidance. Learning research informed these features. It does not establish how much they improve learning in Oftly. I also compared **FSRS-7, SBD, neural predictors and KAR³L** for future research. Oftly’s scheduler remains unchanged.
 
 - [Learning evidence](docs/LEARNING-RESEARCH.md)
 - [Engine comparison and evaluation plan](docs/ENGINE-COMPARISON.md)
@@ -99,7 +99,7 @@ Issues and pull requests are welcome. Keep the core flow small, preserve card id
 
 ## Credits and licence
 
-Created by [@vivantaneja](https://github.com/vivantaneja) and [@MilesatAshvantAnand](https://github.com/MilesatAshvantAnand). Thanks to [Anki](https://apps.ankiweb.net/), the spaced-repetition research community and [Anki Star](https://github.com/MilesatAshvantAnand/anki-star).
+Thanks to [Anki](https://apps.ankiweb.net/), the spaced-repetition research community and [Anki Star](THIRD-PARTY-NOTICES.md#anki-star).
 
 **AGPL-3.0-or-later**. See [LICENSE](LICENSE). Vendored Anki Star modules retain their MIT licence. [Third-party notices](THIRD-PARTY-NOTICES.md).
 

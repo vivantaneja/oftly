@@ -23,15 +23,14 @@ function Privacy() {
       <a href="#today">Back to Oftly</a>
       <h1>Privacy & data</h1>
       <p>
-        Oftly is a flashcard app built by Vivan and Ashvant. Guest study works
+        Oftly is a flashcard app built by Vivan Taneja. Guest study works
         without an account. Account sync is optional.
       </p>
       <h2>On this device</h2>
       <p>
-        Cards, sources, media and review history are stored in this browser. We
-        also keep your study-planner answers and preferences. Clearing site
-        storage can erase unsynced work. The app caches its public files for
-        offline use.
+        This browser stores your cards, sources, media, review history,
+        study-planner answers and preferences. Clearing site storage can erase
+        unsynced work. The app caches its public files for offline use.
       </p>
       <h2>When you sign in</h2>
       <p>

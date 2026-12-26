@@ -442,9 +442,8 @@ export default function Research() {
         >
           <h2 id="comparison-title">What makes it Oftly?</h2>
           <p>
-            We built a calmer way to use these ideas. Anki already offers
-            powerful spaced repetition; we aren’t claiming to have beaten its
-            memory model.
+            I built Oftly to make daily reviews simpler. It uses the same spaced
+            repetition principles that drew me to Anki.
           </p>
           <dl>
             <div>
@@ -495,7 +494,7 @@ export default function Research() {
         <footer className="research-end">
           <div>
             <h2>Follow the evidence.</h2>
-            <p>Read the papers, inspect our choices, or explore the code.</p>
+            <p>Read the papers, see how I applied them or explore the code.</p>
             <a
               className="research-github"
               href="https://github.com/vivantaneja/oftly/blob/main/docs/LEARNING-RESEARCH.md"
