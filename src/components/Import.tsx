@@ -299,7 +299,7 @@ export default function Import({ onChange }: { onChange: () => void }) {
             {preview.warnings.length > 0 && (
               <details className="warnings">
                 <summary>
-                  {preview.warningCount} import note
+                  Review before importing · {preview.warningCount} import note
                   {preview.warningCount === 1 ? "" : "s"}
                 </summary>
                 <ul>

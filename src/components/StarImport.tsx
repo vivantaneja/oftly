@@ -209,6 +209,7 @@ export default function StarImport({ onChange }: { onChange: () => void }) {
       <label>
         Paste Anki Star JSON
         <textarea
+          className="json-input"
           rows={7}
           value={raw}
           onChange={(e) => changeRaw(e.target.value)}

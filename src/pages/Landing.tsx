@@ -169,7 +169,7 @@ export default function Landing() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const firstRender = useRef(true);
+  const previousStep = useRef(flow.step);
   const update = (value: Partial<Flow>) => {
     setError("");
     setFlow((old) => ({ ...old, ...value }));
@@ -200,10 +200,8 @@ export default function Landing() {
     }
   }, [flow]);
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (previousStep.current === flow.step) return;
+    previousStep.current = flow.step;
     heading.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [flow.step]);
@@ -287,7 +285,7 @@ export default function Landing() {
                     Reveal answer <ArrowRight size={17} aria-hidden="true" />
                   </button>
                 ) : (
-                  <>
+                  <div className="setup-feedback">
                     <p className="setup-answer" role="status">
                       The Pacific Ocean.
                     </p>
@@ -318,7 +316,7 @@ export default function Landing() {
                           : "Your response: I remembered"}
                       </p>
                     )}
-                  </>
+                  </div>
                 )}
               </div>
               <p className="recall-scroll-cue">
@@ -337,7 +335,10 @@ export default function Landing() {
                   className="primary setup-next"
                   onClick={() => update({ step: 1 })}
                 >
-                  Set up my study plan{" "}
+                  <span>
+                    Set up <span className="optional-detail">my study </span>
+                    plan
+                  </span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </button>
                 <a className="text-button" href="#research">
@@ -471,7 +472,7 @@ export default function Landing() {
                 {busy
                   ? "Saving…"
                   : session
-                    ? "Save plan and open Oftly"
+                    ? "Save and open Oftly"
                     : "Use this plan"}
                 <ArrowRight size={17} aria-hidden="true" />
               </button>

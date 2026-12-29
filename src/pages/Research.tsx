@@ -69,7 +69,7 @@ function RetrievalResults() {
               <strong>{value}%</strong>
             </div>
             <div className="research-bar-track">
-              <span style={{ width: `${value}%` }} />
+              <span style={{ transform: `scaleX(${Number(value) / 100})` }} />
             </div>
           </div>
         ))}
@@ -102,6 +102,7 @@ function SpacingFigure() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     const length = path.getTotalLength();
+    let lastProgress = -1;
     const draw = () => {
       frame = 0;
       const box = element.getBoundingClientRect();
@@ -114,8 +115,10 @@ function SpacingFigure() {
               (innerHeight * 0.85 - box.top) / (box.height + innerHeight * 0.2),
             ),
           );
-      path.style.strokeDashoffset = String(1 - progress);
+      if (progress === lastProgress) return;
+      lastProgress = progress;
       const point = path.getPointAtLength(length * progress);
+      path.style.strokeDashoffset = String(1 - progress);
       dot.setAttribute("cx", String(point.x));
       dot.setAttribute("cy", String(point.y));
     };

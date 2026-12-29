@@ -289,7 +289,7 @@ export default function DeckView({
                   </div>
                   {deleteId === note.id ? (
                     <div className="delete-confirm">
-                      <span>Delete this note and its cards?</span>
+                      <span>Permanently delete this note and its cards?</span>
                       <button
                         className="danger-button"
                         disabled={busy}

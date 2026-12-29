@@ -13,20 +13,22 @@ colors:
   muted: "#596174"
   line: "#ded9ce"
   soft: "#f0eadf"
-  field-border: "#747b89"
+  field-border: "#747a89"
   danger: "#a33c34"
-  danger-soft: "#fcece8"
-  error-soft: "#fff0ed"
+  danger-soft: "#fce9e8"
+  error-soft: "#ffeeed"
   error-ink: "#8a322b"
   success-soft: "#e8f1ec"
   action: "#1f2a44"
   on-action: "#fffefa"
-  danger-border: "#edcbc3"
-  error-border: "#f0cdc5"
+  danger-border: "#edc6c3"
+  error-border: "#f0c8c5"
   warning-ink: "#725d31"
-  chart-bar: "#a9b5c9"
+  chart-bar: "#a9b3c9"
   scrollbar: "#a5a9b2"
   shadow: "#1f2a4425"
+  sample-shadow: "#1f2a440a"
+  on-marigold: "#1f2a44"
   story-ground: "#1f2a44"
   story-ink: "#f7f2e8"
   dark-action: "#e6dfcf"
@@ -41,16 +43,17 @@ colors:
   dark-surface: "#1c2533"
   dark-field-border: "#78869c"
   dark-danger: "#f0a29a"
-  dark-danger-soft: "#40272a"
-  dark-danger-border: "#88504f"
-  dark-error-soft: "#3b2629"
-  dark-error-border: "#88504f"
+  dark-danger-soft: "#402927"
+  dark-danger-border: "#88534f"
+  dark-error-soft: "#3b2826"
+  dark-error-border: "#88534f"
   dark-error-ink: "#ffc0b8"
   dark-warning-ink: "#e4bf79"
   dark-leaf: "#8dceb0"
   dark-chart-bar: "#7385a4"
   dark-scrollbar: "#78869c"
-  dark-shadow: "#00000040"
+  dark-shadow: "#080b1040"
+  dark-sample-shadow: "#080b1040"
   dark-story-ground: "#0e1420"
   dark-story-ink: "#ede8dc"
 typography:
@@ -314,7 +317,7 @@ There is no dark navigation rail, filled dashboard panel or colored numeric badg
 
 The unprefixed palette records Light; `dark-*` records the matching values from `public/theme.css`. The dark canvas and layered slate surfaces carry warm light text, a pale primary action and a lighter leaf success color. Keyboard focus uses the active ink color. Marigold is shared across appearances. `story-ground` and `story-ink` keep the recall illustrations distinct in either palette. Semantic danger, error, warning, chart and scrollbar roles change with the palette; imported images and Google artwork retain their original colors. The outlined wordmark uses its existing paper asset in Dark.
 
-Clicked text fields use their existing one-pixel border in ink, without an extra outer frame. Keyboard-focused buttons, links, selects and disclosures use a two-pixel ink outline with a two-pixel offset. The touch-wheel frame uses the same keyboard indicator.
+Keep the two-pixel ink outline and two-pixel offset on every keyboard focus target, including text fields, programmatically focused headings and the touch-wheel frame. The marigold highlight extends slightly beyond a cloze answer, with ink text in both themes.
 
 **The Semantic Pair Rule.** Pair an action background with `on-action`, body surfaces with `ink`, and a story ground with `story-ink`. Use the active CSS roles rather than inverting an entire page or assuming an action always has light text.
 
@@ -336,7 +339,7 @@ The centered main area caps at 960px, with 44px top and 28px side padding. At 80
 
 Decks is the home screen: one title, one due/review summary, a study action, search, folder creation, and flat nested rows. Progress charts belong only in Progress. Preserve folder expansion, wrapped names, breadcrumbs and indentation capped at four levels.
 
-The research reading area caps at 1100px with 32px side padding, a compact brand/back header and fine chapter rules. Chapter leads and the feedback/scheduler explanations use two columns with 48px gaps. At 700px they become one column with 20px gaps and 22px page padding. The figures use flat tonal grounds; their padding reduces to 20px on phones. Controls and source labels wrap rather than widening the page.
+The research reading area caps at 1100px with 32px side padding, a compact brand/back header and fine chapter rules. Chapter leads and the feedback/scheduler explanations use two columns with 48px gaps. At 700px they become one column with 20px gaps and 22px page padding. The figures use flat tonal grounds; their padding reduces to 20px on phones. Keep each action label on one line and let controls move to new rows. Long source labels and user-authored library titles wrap.
 
 Daily time stays in a 330px-wide group. Input capability, not viewport width, selects its control: `(any-pointer: coarse)` uses two vertical wheels, including on tablets and hybrid devices; other devices use number fields. Each wheel shows five rows of `wheel-row` height around a paper selection band. Native vertical snapping stays inside the wheel, and page scrolling remains native outside it.
 
@@ -360,7 +363,7 @@ Buttons provide immediate pressed-state color feedback without movement. Queue c
 
 **Library:** unfilled folder/deck icons, plain counts and horizontal rules. The row's secondary line summarizes its contents. Search and New folder share one toolbar. Empty states give one next step and an optional sample deck.
 
-**Study:** a stable question position, a simple separator, and the answer. Sources, explanations and card details preserve their existing structured roles. The four compact ratings sit in one row with labels, keyboard numbers and actual next intervals. Good has a thin ink outline and subtle paper fill; meanings remain available through labels and the collapsed Rating guide. No decorative interval mark or repeated motivational prompts.
+**Study:** a stable question position, a simple separator, and the answer. Sources, explanations and card details preserve their existing structured roles. The four compact ratings sit in one row with labels, keyboard numbers and actual next intervals. Under 16rem of available space, use two rows of two ratings and lay out the Progress chart horizontally. Good has a thin ink outline and subtle paper fill; meanings remain available through labels and the collapsed Rating guide. No decorative interval mark or repeated motivational prompts.
 
 **Import:** Anki is the initial format. Use an ordinary file chooser rather than a large drop-zone panel. Quizlet instructions, delimiter/header options and compatibility details use native disclosure elements, closed initially. Preview, selection and commit behavior are preserved.
 
@@ -398,10 +401,10 @@ The scheduler demonstration uses four neutral ratings, a reset control and the a
 
 ## Guided introduction and accounts
 
-The public entry follows the user's 11 November refinement: retain the active setup path and recover some of the original landing's expression. Its first screen uses a centered Bricolage headline (up to 4.6rem desktop, 2.8rem phone), a single paper sample card and a fine header rule. A pinned ink-and-gold scroll chapter is visible immediately below the sample. Scrolling moves the same card horizontally through encounter, recall/rating and return while drawing the curve, exactly as requested in the subsequent clarification. Motion follows scroll in either direction with a brief critically damped response that softens coarse wheel input and settles at rest. Movement stays continuous, with modest slowdowns near review peaks and no flat dwell. The page scrolls natively throughout; no timed lock, input interception or scroll repositioning is used. The optional rating changes the illustrative return story. Reduced motion and oversized content use a static, unpinned fallback.
+The public entry follows the user's 11 November refinement: retain the active setup path and recover some of the original landing's expression. Its first screen uses a centered Bricolage headline (up to 4.6rem desktop, 2.8rem phone), a single paper sample card and a plain header. A pinned ink-and-gold scroll chapter is visible immediately below the sample. Scrolling moves the same card horizontally through encounter, recall/rating and return while drawing the curve, exactly as requested in the subsequent clarification. Motion follows scroll in either direction with a brief critically damped response that softens coarse wheel input and settles at rest. Movement stays continuous, with modest slowdowns near review peaks and no flat dwell. The page scrolls natively throughout; no timed lock, input interception or scroll repositioning is used. The optional rating changes the illustrative return story. Reduced motion and oversized content use a static, unpinned fallback.
 
 Then use the quiet Operate language in a 540px column: study purpose (including Other), current method, daily hours/minutes, a short plan and optional sign-in. Flat rows, familiar controls and factual progress keep each screen focused. Buttons reveal, choose, advance, go back or save. Preserve the compact sequence; keep the restored horizontal scroll sequence concise; do not restore the long explanations, card counts or deadline questions. The suggested allocation never limits studying.
 
 The landing recall curve uses the research figure's progressively shallower dips and flatter declines. Its dashed comparison follows the same first decline before separating at the first review. Keep the illustration caption and the earlier returns for missed cards. After the graph, group the primary setup button with a quieter “See the research” text action; allow this pair to wrap naturally on phones. The existing footer research link stays available.
 
-Account forms retain Google/email sign-in, guest continuation and visible errors. Sync status remains factual text linked to Account. Existing colors, fonts, assets, study density and compact ratings are unchanged.
+Account forms retain Google/email sign-in, guest continuation and visible errors. Sync status remains factual text linked to Account. For shared links, render the 1200 × 630 PNG with `node scripts/render-preview.mjs`. Its source is the bundled wordmark, interval icon, Bricolage font, theme tokens and an illustrative recall curve.

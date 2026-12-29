@@ -64,6 +64,7 @@ export function useRecallStory(missed: boolean) {
       return 1;
     };
     let frame = 0,
+      lateFrames = 0,
       currentStage = -1,
       lastTime = 0;
     let oversized = false,
@@ -82,7 +83,8 @@ export function useRecallStory(missed: boolean) {
       // Keep the large-text fallback stable when its wider card changes height.
       oversized ||= contentHeight > innerHeight - 32;
       stationary = motion.matches || oversized;
-      root.dataset.stationary = String(stationary);
+      if (root.dataset.stationary !== String(stationary))
+        root.dataset.stationary = String(stationary);
       if (contentHeight !== measuredHeight) {
         measuredHeight = contentHeight;
         root.style.setProperty("--story-height", `${contentHeight}px`);
@@ -108,7 +110,15 @@ export function useRecallStory(missed: boolean) {
       frame = 0;
       if (!root.isConnected) return;
       if (needsMeasure) measure();
-      const delta = lastTime ? Math.min(64, time - lastTime) / 1000 : 1 / 60;
+      const elapsed = lastTime ? time - lastTime : 1000 / 60;
+      // Drop the inertial tail under load. Keep the card and curve at the
+      // current scroll target without changing the height of the page.
+      lateFrames = elapsed > 1000 / 24 ? lateFrames + 1 : 0;
+      if (lateFrames >= 2) {
+        progress = target;
+        velocity = 0;
+      }
+      const delta = Math.min(64, elapsed) / 1000;
       lastTime = time;
       // Exact critically damped response: soften wheel ticks without bounce.
       // Timing uses elapsed seconds, so high-refresh screens feel the same.
@@ -125,7 +135,7 @@ export function useRecallStory(missed: boolean) {
         velocity = 0;
       }
       progress = next;
-      root.style.setProperty(
+      cardElement.style.setProperty(
         "--card-x",
         `${stationary ? 0 : travel * progress}px`,
       );
@@ -139,7 +149,8 @@ export function useRecallStory(missed: boolean) {
         setStage(nextStage);
       }
       const moving = progress !== target || velocity !== 0;
-      root.dataset.moving = String(moving);
+      if (root.dataset.moving !== String(moving))
+        root.dataset.moving = String(moving);
       if (moving) frame = requestAnimationFrame(paint);
       else lastTime = 0;
     };

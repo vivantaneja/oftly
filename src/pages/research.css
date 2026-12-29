@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: 24px;
   padding: 24px 0;
-  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
 }
 .research-header > a:last-child {
   display: inline-flex;
@@ -144,7 +144,8 @@
   display: block;
   height: 100%;
   background: var(--ink);
-  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .bar-1 .research-bar-track span {
   background: var(--leaf);
@@ -268,12 +269,12 @@
   gap: 48px;
 }
 .scheduler-demo {
-  border-block: 1px solid var(--line);
   padding: 20px 0;
   align-self: start;
 }
 .scheduler-demo-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;

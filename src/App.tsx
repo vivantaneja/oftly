@@ -50,11 +50,13 @@ function Week({ stats, large = false }: { stats: Stats; large?: boolean }) {
           <div className="bar-track">
             <div
               className="bar"
-              style={{
-                height: day.count
-                  ? Math.max(8, (day.count / max) * 100) + "%"
-                  : "3px",
-              }}
+              style={
+                {
+                  "--size": day.count
+                    ? Math.max(8, (day.count / max) * 100) + "%"
+                    : "3px",
+                } as React.CSSProperties
+              }
             />
           </div>
           <span>{day.label}</span>
@@ -217,11 +219,17 @@ function Preferences({ onChange }: { onChange: () => void }) {
               }
             }}
           >
-            <Download size={16} /> Download Oftly backup
+            <Download size={16} />{" "}
+            <span>
+              Download <span className="optional-detail">Oftly </span>backup
+            </span>
           </button>
         ) : (
           <a className="secondary" href="/api/export" download>
-            <Download size={16} /> Download Anki backup
+            <Download size={16} />{" "}
+            <span>
+              Download <span className="optional-detail">Anki </span>backup
+            </span>
           </a>
         )}
         <p className="hint left">

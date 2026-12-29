@@ -51,6 +51,7 @@
 }
 body {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 button,
 input,
@@ -72,6 +73,20 @@ a {
 button {
   cursor: pointer;
 }
+/* A library row contains user-authored text. Its title can be any length. */
+button:not(.library-item),
+.text-button {
+  white-space: nowrap;
+}
+.actions,
+.tabs,
+.pagination,
+.header-actions,
+.app-header,
+.app-header nav,
+.guidance-heading {
+  flex-wrap: wrap;
+}
 button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -83,18 +98,13 @@ a {
 button {
   color: inherit;
 }
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible,
-summary:focus-visible {
+:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 ::selection {
-  background: #f4b23e;
-  color: #1f2a44;
+  background: var(--marigold);
+  color: var(--on-marigold);
 }
 input,
 textarea {
@@ -183,10 +193,8 @@ input[type="file"] {
   font-size: 0.85rem;
   font-weight: 400;
 }
-/* Text entry keeps its existing border instead of a second outer frame. */
 input:not([type="checkbox"]):not([type="file"]):focus,
 textarea:focus {
-  outline: none;
   border-color: var(--ink);
 }
 
@@ -398,6 +406,7 @@ button.primary,
 }
 .bar {
   width: 100%;
+  height: var(--size);
   background: var(--chart-bar);
   border-radius: 3px;
 }
@@ -433,9 +442,6 @@ button.primary,
 }
 .search:focus-within {
   border-color: var(--ink);
-}
-.search input:focus-visible {
-  outline: 0;
 }
 .deck-table {
   border-top: 1px solid var(--line);
@@ -533,8 +539,6 @@ button.primary,
 .empty-inline {
   padding: 44px 24px;
   text-align: center;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
   color: var(--muted);
 }
 .empty-inline svg {
@@ -588,7 +592,6 @@ button.primary,
   display: flex;
   justify-content: space-between;
   padding: 12px 46px 12px 54px;
-  border-top: 1px solid var(--line);
   font-size: 0.73rem;
   color: var(--muted);
 }
@@ -768,7 +771,6 @@ button.primary,
 }
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--line);
   gap: 30px;
   margin-bottom: 28px;
 }
@@ -852,10 +854,8 @@ button.primary,
   margin: 7px 0;
 }
 .settings-form {
-  border-top: 1px solid var(--line);
   margin-top: 35px;
   padding-bottom: 30px;
-  border-bottom: 1px solid var(--line);
 }
 .setting-row {
   display: flex;
@@ -931,7 +931,6 @@ button.primary,
 }
 .week-chart.large {
   padding: 20px 25px 25px;
-  border-bottom: 1px solid var(--line);
   margin-bottom: 20px;
 }
 .large .bar-track {
@@ -1060,7 +1059,6 @@ button.primary,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
   padding-bottom: 20px;
   margin-bottom: 35px;
   gap: 16px;
@@ -1107,6 +1105,8 @@ button.primary,
   letter-spacing: -0.018em;
 }
 .card-content {
+  min-width: 0;
+  max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -1120,6 +1120,16 @@ button.primary,
   max-width: 100%;
   margin: 14px auto;
   display: block;
+}
+.card-content :is(code, pre),
+.card-details dd,
+.prepared-prompt textarea,
+.json-input {
+  font-variant-numeric: slashed-zero;
+}
+.card-content blockquote {
+  margin-inline: 1em;
+  hanging-punctuation: first last;
 }
 .card-content pre {
   white-space: pre-wrap;
@@ -1138,7 +1148,12 @@ button.primary,
   padding: 8px;
 }
 .card-content .cloze {
-  color: var(--action);
+  background: var(--marigold);
+  color: var(--on-marigold);
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   font-weight: 650;
 }
 .answer-reveal {
@@ -1147,7 +1162,6 @@ button.primary,
   padding-top: 25px;
   font-size: 1.08rem;
   line-height: 1.8;
-  animation: reveal 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .field-label {
   display: block;
@@ -1317,7 +1331,6 @@ button.primary,
   .secondary,
   .danger-button {
     max-width: 100%;
-    white-space: normal;
   }
   .page-heading {
     margin-bottom: 25px;
@@ -1495,12 +1508,6 @@ button.primary,
   }
 }
 
-.question:focus,
-.answer-reveal:focus,
-.session-complete h1:focus {
-  outline: none;
-}
-
 /* Imported knowledge uses the same reading hierarchy as authored cards. */
 .card-explanation {
   margin-top: 24px;
@@ -1552,6 +1559,7 @@ button.primary,
 }
 .star-import {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
 }
 .prompt-builder {
@@ -1710,17 +1718,16 @@ button.primary,
 
 /* Quiet study layout: a single toolbar, flat rows, and task-first pages. */
 .app-shell {
-  min-height: 100dvh;
+  min-height: 100svh;
 }
 .app-header {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 8px 32px;
   min-height: 76px;
   max-width: 1100px;
   margin: auto;
   padding: 12px 32px;
-  border-bottom: 1px solid var(--line);
 }
 .app-header .brand {
   display: flex;
@@ -1739,6 +1746,7 @@ button.primary,
 }
 .app-header nav {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 24px;
 }
@@ -1771,6 +1779,7 @@ button.primary,
   max-width: 960px;
   margin: 0 auto;
   padding: 44px 28px 60px;
+  container-type: inline-size;
 }
 h1 {
   font-family: inherit;
@@ -1926,7 +1935,6 @@ h3 {
 .progress-summary {
   padding: 20px 0;
   border: 0;
-  border-block: 1px solid var(--line);
   background: none;
   margin: 24px 0;
 }
@@ -1983,7 +1991,6 @@ h3 {
   line-height: 1.6;
 }
 .answer-reveal {
-  animation: none;
   padding-top: 24px;
 }
 .answer-reveal > .card-content {
@@ -1999,6 +2006,7 @@ h3 {
 }
 .ratings {
   display: grid;
+  width: 100%;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   max-width: 440px;
@@ -2080,9 +2088,10 @@ h3 {
     padding: 12px 18px;
   }
   .app-header nav {
-    justify-content: flex-end;
-    gap: 16px;
-    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 4px 12px;
     min-width: 0;
   }
   .app-header nav a {
@@ -2095,10 +2104,11 @@ h3 {
     gap: 4px;
   }
   .header-actions {
-    grid-column: 1/-1;
+    grid-column: 2;
+    grid-row: 1;
     justify-content: flex-end;
     width: 100%;
-    gap: 20px;
+    gap: 4px 12px;
   }
   .header-actions .secondary {
     min-height: 38px;
@@ -2154,7 +2164,7 @@ h3 {
     min-height: 120px;
   }
   .rating {
-    padding: 9px 7px;
+    padding: 9px 5px;
   }
   .rating b {
     font-size: 0.8rem;
@@ -2174,11 +2184,55 @@ h3 {
   }
 }
 
+/* Allow enlarged labels to reflow as whole controls, including at 320px. */
+@container (max-width: 16rem) {
+  .workspace .primary,
+  .workspace .secondary,
+  .workspace .danger-button,
+  .workspace .text-button {
+    padding-inline: 8px;
+    font-size: 0.8rem;
+  }
+  .ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .week-chart {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .week-chart .day {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr) 2.5em;
+    align-items: center;
+  }
+  .week-chart .day > span:last-child {
+    grid-area: 1 / 1;
+  }
+  .week-chart .day-value {
+    grid-area: 1 / 3;
+    text-align: end;
+  }
+  .week-chart .bar-track {
+    width: 100%;
+    height: 0.6em;
+  }
+  .week-chart .bar {
+    height: 100%;
+    width: var(--size);
+  }
+  .optional-detail {
+    position: absolute;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 /* Small queue counts, using labels as well as color. */
 .deck-queue {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 11.5rem;
+  width: min(11.5rem, 55%);
   flex-shrink: 0;
   text-align: center;
   font-size: 0.9rem;

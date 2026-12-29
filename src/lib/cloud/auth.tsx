@@ -196,7 +196,7 @@ export function SignIn({ onGuest }: { onGuest: () => void }) {
                 : cooldown
                   ? `Send again in ${cooldown}s`
                   : sent
-                    ? "Send another sign-in link"
+                    ? "Send another link"
                     : "Email me a sign-in link"}
             </button>
           </form>
@@ -219,7 +219,10 @@ export function SignIn({ onGuest }: { onGuest: () => void }) {
         <a href="/privacy.html">Privacy & data</a>
       </p>
       <button className="text-button" onClick={onGuest}>
-        Continue on this device without an account
+        <span>
+          Continue on this device
+          <span className="guest-detail"> without an account</span>
+        </span>
       </button>
     </section>
   );
@@ -297,7 +300,7 @@ export function AccountSettings() {
             disabled={busy}
             onClick={() => run(exportRecovery)}
           >
-            Download both versions
+            Download both
           </button>
           <div className="actions">
             <button
@@ -305,7 +308,7 @@ export function AccountSettings() {
               disabled={busy}
               onClick={() => run(() => resolveConflict("local"))}
             >
-              Keep this device’s library
+              Keep local library
             </button>
             <button
               className="secondary"
@@ -319,7 +322,7 @@ export function AccountSettings() {
       )}
       {recovery && (
         <button className="text-button" onClick={() => run(exportRecovery)}>
-          Download previous conflict versions
+          Download prior copies
         </button>
       )}
       {error && (
@@ -368,7 +371,7 @@ export function AccountSettings() {
               })
             }
           >
-            Copy guest cards into this account
+            Copy guest cards
           </button>
         </div>
       )}
@@ -395,7 +398,7 @@ export function AccountSettings() {
           onChange={(e) => setDeletion(e.target.value)}
         />
         <button
-          className="danger"
+          className="danger-button"
           disabled={busy || deletion !== "delete my account"}
           onClick={() =>
             run(async () => {
@@ -415,7 +418,7 @@ export function AccountSettings() {
             })
           }
         >
-          Delete my account permanently
+          Delete permanently
         </button>
       </details>
       <div className="data-section">
