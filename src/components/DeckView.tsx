@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import {
   ChevronRight,
   Plus,
@@ -61,16 +61,46 @@ export default function DeckView({
   const [busy, setBusy] = useState(false);
   const [deleteId, setDeleteId] = useState<string>();
   const [status, setStatus] = useState("");
-  const load = useCallback(async () => {
-    const data = await api<{ notes: Note[]; total: number }>(
-      `/decks/${deck.id}/notes?q=${encodeURIComponent(query)}&offset=${offset}`,
-    );
-    setNotes(data.notes);
-    setTotal(data.total);
-  }, [deck.id, query, offset]);
+  const [revision, setRevision] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   useEffect(() => {
-    load().catch((e) => setError(e.message));
-  }, [load]);
+    let current = true;
+    setLoading(true);
+    setLoadError("");
+    api<{ notes: Note[]; total: number }>(
+      `/decks/${deck.id}/notes?q=${encodeURIComponent(query)}&offset=${offset}`,
+    )
+      .then((data) => {
+        if (!current) return;
+        // Deleting the only card on the last page must not strand the reader.
+        if (offset > 0 && offset >= data.total) {
+          setOffset(Math.floor(Math.max(0, data.total - 1) / 100) * 100);
+          return;
+        }
+        setNotes(data.notes);
+        setTotal(data.total);
+        setLoading(false);
+      })
+      .catch((e) => {
+        if (!current) return;
+        setLoadError(e.message);
+        setLoading(false);
+      });
+    return () => {
+      current = false;
+    };
+  }, [deck.id, query, offset, revision]);
+  useEffect(() => {
+    const update = () => setRevision((n) => n + 1);
+    window.addEventListener("oftly-remote", update);
+    return () => window.removeEventListener("oftly-remote", update);
+  }, []);
+  function changePage(next: number) {
+    setDeleteId(undefined);
+    setOffset(next);
+    document.getElementById("deck-cards")?.focus();
+  }
   function edit(note: Note | null) {
     setEditing(note);
     setFields(note?.fields ?? ["", "", "", ""]);
@@ -82,7 +112,7 @@ export default function DeckView({
     setError("");
     try {
       await fn();
-      await load();
+      setRevision((n) => n + 1);
       onChange();
     } catch (e) {
       setError((e as Error).message);
@@ -246,7 +276,9 @@ export default function DeckView({
       {(!node.folder || deck.total > 0 || editing !== undefined) && (
         <>
           <div className="section-heading">
-            <h2>{node.folder ? "Cards in this folder" : "Cards"}</h2>
+            <h2 id="deck-cards" tabIndex={-1}>
+              {node.folder ? "Cards in this folder" : "Cards"}
+            </h2>
             <label className="search">
               <Search size={16} />
               <input
@@ -255,12 +287,26 @@ export default function DeckView({
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
+                  setDeleteId(undefined);
                   setOffset(0);
                 }}
               />
             </label>
           </div>
-          {!notes.length ? (
+          {loadError ? (
+            <p className="error" role="alert">
+              {loadError}{" "}
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => setRevision((n) => n + 1)}
+              >
+                Try again
+              </button>
+            </p>
+          ) : loading ? (
+            <p role="status">Loading cards…</p>
+          ) : !notes.length ? (
             <div className="empty-inline">
               <h3>{query ? "No matching cards." : "No cards yet."}</h3>
               {query && <p>Try a different word or clear your search.</p>}
@@ -296,6 +342,8 @@ export default function DeckView({
                         onClick={() =>
                           run(async () => {
                             await api("/notes/" + note.id, {}, "DELETE");
+                            if (editing?.id === note.id) setEditing(undefined);
+                            setStatus("Note deleted.");
                             setDeleteId(undefined);
                           })
                         }
@@ -352,12 +400,12 @@ export default function DeckView({
               ))}
             </div>
           )}
-          {total > 100 && (
+          {!loadError && total > 100 && (
             <div className="pagination">
               <button
                 className="secondary"
-                disabled={offset === 0}
-                onClick={() => setOffset((v) => Math.max(0, v - 100))}
+                disabled={loading || offset === 0}
+                onClick={() => changePage(Math.max(0, offset - 100))}
               >
                 Previous
               </button>
@@ -366,8 +414,8 @@ export default function DeckView({
               </span>
               <button
                 className="secondary"
-                disabled={offset + 100 >= total}
-                onClick={() => setOffset((v) => v + 100)}
+                disabled={loading || offset + 100 >= total}
+                onClick={() => changePage(offset + 100)}
               >
                 Next
               </button>

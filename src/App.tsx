@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   useState,
   useCallback,
   useSyncExternalStore,
@@ -270,13 +271,18 @@ function AppContent({ account }: { account?: ReactNode }) {
   const [parentId, setParentId] = useState("");
   const [createError, setCreateError] = useState("");
   const [busy, setBusy] = useState(false);
+  const dashboardRequest = useRef(0);
   const refresh = useCallback(() => {
+    const request = ++dashboardRequest.current;
     api<Dashboard>("/dashboard")
       .then((d) => {
+        if (request !== dashboardRequest.current) return;
         setData(d);
         setError("");
       })
-      .catch((e) => setError(e.message));
+      .catch((e) => {
+        if (request === dashboardRequest.current) setError(e.message);
+      });
   }, []);
   useEffect(() => {
     refresh();
@@ -334,7 +340,9 @@ function AppContent({ account }: { account?: ReactNode }) {
         parentId: parentId || null,
         folder: creating === "folder",
       });
-      setData(await api<Dashboard>("/dashboard"));
+      const updated = await api<Dashboard>("/dashboard");
+      dashboardRequest.current++;
+      setData(updated);
       setCreating(null);
       setName("");
       navigate("deck/" + result.id);
@@ -495,6 +503,13 @@ function AppContent({ account }: { account?: ReactNode }) {
             </div>
           ) : page === "account" && account ? (
             account
+          ) : page === "study" && id && !data.decks.some((d) => d.id === id) ? (
+            <div className="empty-inline">
+              <h1>Deck not found</h1>
+              <button className="secondary" onClick={() => navigate("library")}>
+                Back to decks
+              </button>
+            </div>
           ) : page === "study" ? (
             <Study key={id ?? "all"} deck={id} onChange={refresh} />
           ) : page === "import" ? (

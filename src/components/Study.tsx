@@ -126,6 +126,12 @@ export default function Study({
     const key = (e: KeyboardEvent) => {
       if (
         e.repeat ||
+        e.defaultPrevented ||
+        e.isComposing ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        e.shiftKey ||
         (e.target instanceof HTMLElement &&
           e.target.closest("input,textarea,select,[contenteditable=true]"))
       )
@@ -147,6 +153,25 @@ export default function Study({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   });
+  if (!session && error)
+    return (
+      <section className="empty-inline">
+        <h1>Study session unavailable</h1>
+        <p role="alert">{error}</p>
+        <div className="actions">
+          <button
+            className="primary"
+            disabled={busy}
+            onClick={() => action(load)}
+          >
+            Try again
+          </button>
+          <button className="text-button" onClick={() => navigate("library")}>
+            Back to decks
+          </button>
+        </div>
+      </section>
+    );
   if (!session)
     return (
       <div className="loading" role="status">

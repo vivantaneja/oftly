@@ -463,23 +463,28 @@ async function dispatch(path: string, body: unknown, method: string) {
   if (deckNotes) {
     const query = (url.searchParams.get("q") ?? "").toLowerCase(),
       offset = Math.max(0, Number(url.searchParams.get("offset")) || 0),
-      nids = new Set(
-        s.cards.filter((c) => c.did === deckNotes[1]).map((c) => c.nid),
-      );
-    const notes = s.notes
-      .filter(
-        (n) =>
-          nids.has(n.id) && n.fields.join(" ").toLowerCase().includes(query),
-      )
+      nids = new Set<string>(),
+      activeNotes = new Set<string>();
+    for (const card of s.cards) {
+      if (card.did === deckNotes[1]) nids.add(card.nid);
+      if (!card.suspended) activeNotes.add(card.nid);
+    }
+    // Count matches once. Only parse and sanitize previews for the visible page.
+    const matches = s.notes.filter(
+      (n) =>
+        nids.has(n.id) &&
+        (!query || n.fields.join(" ").toLowerCase().includes(query)),
+    );
+    const end = Math.max(0, matches.length - offset);
+    const notes = matches
+      .slice(Math.max(0, end - 100), end)
       .reverse()
       .map((n) => ({
         ...n,
         ...notePreview(n),
-        suspended: s.cards
-          .filter((c) => c.nid === n.id)
-          .every((c) => c.suspended),
+        suspended: !activeNotes.has(n.id),
       }));
-    return { notes: notes.slice(offset, offset + 100), total: notes.length };
+    return { notes, total: matches.length };
   }
   if (route === "/notes" && method === "POST") {
     const deck = s.decks.find((d) => d.id === data.deckId),

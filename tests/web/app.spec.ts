@@ -452,3 +452,65 @@ test("malformed archives and backups fail without altering collection", async ({
     expect((await state(page)).cards).toHaveLength(6);
   }
 });
+
+test("large decks keep their place through search and last-page deletion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await importText(
+    page,
+    "Revision",
+    Array.from({ length: 101 }, (_, i) => `Term ${i}\tDefinition ${i}`).join(
+      "\n",
+    ),
+  );
+  const collection = await state(page);
+  await page.goto(
+    "/#deck/" +
+      collection.decks.find((d: { name: string }) => d.name === "Revision").id,
+  );
+  const rows = page.locator(".note-row");
+  const search = page.getByRole("textbox", { name: "Search cards" });
+  await expect(rows).toHaveCount(100);
+  await search.fill("Term 1");
+  await search.fill("Term 100");
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText(["Definition 100"]);
+  await search.clear();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(rows).toHaveCount(1);
+  await expect(page.locator("#deck-cards")).toBeFocused();
+  await page.getByRole("button", { name: "Delete note" }).click();
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(rows).toHaveCount(1);
+  await page.getByRole("button", { name: "Delete note" }).click();
+  await expect(page.locator(".delete-confirm")).toBeInViewport();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(rows).toHaveCount(100);
+  await expect(page.locator(".pagination")).toHaveCount(0);
+  await page.reload();
+  await expect(rows).toHaveCount(100);
+});
+test("stale study links are recoverable and modified shortcuts never grade", async ({
+  page,
+}) => {
+  await importText(page, "Shortcuts", "Prompt\tResponse");
+  await page.goto("/#study/missing");
+  await page.getByRole("button", { name: "Back to decks" }).click();
+  await expect(page).toHaveURL(/#library$/);
+  await page.goto("/#study");
+  await page.getByRole("button", { name: "Show answer" }).click();
+  await page.keyboard.press("Alt+3");
+  await expect(page.getByRole("button", { name: /Good 3/ })).toBeVisible();
+  expect((await state(page)).reviews).toHaveLength(0);
+  await page.keyboard.press("3");
+  await expect(
+    page.getByRole("heading", { name: "Session complete" }),
+  ).toBeVisible();
+  expect((await state(page)).reviews).toHaveLength(1);
+});

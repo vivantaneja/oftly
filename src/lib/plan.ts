@@ -15,8 +15,8 @@ export type StudyPlan = {
 export function formatDuration(minutes: number) {
   const hours = Math.floor(minutes / 60),
     rest = minutes % 60;
-  if (!hours) return `${rest} minutes`;
-  return `${hours} ${hours === 1 ? "hour" : "hours"}${rest ? ` ${rest} minutes` : ""}`;
+  if (!hours) return `${rest} ${rest === 1 ? "minute" : "minutes"}`;
+  return `${hours} ${hours === 1 ? "hour" : "hours"}${rest ? ` ${rest} ${rest === 1 ? "minute" : "minutes"}` : ""}`;
 }
 export function estimatePlan(plan: StudyPlan) {
   const minutes = Math.min(
